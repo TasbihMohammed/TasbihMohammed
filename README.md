@@ -17,14 +17,12 @@
 <img src="https://img.shields.io/badge/Git-C2547F?style=flat-square&logo=git&logoColor=white" alt="Git"/>
 <img src="https://img.shields.io/badge/GitHub-E88DB0?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
 
-<br/><br/>
+<br/>
 
 #### 🦋 My GitHub Stats 🦋
 
-<img height="150" alt="Top languages in repos" src="profile-summary-card-output/default/1-repos-per-language.svg"/>
-<img height="150" alt="Top languages in commits" src="profile-summary-card-output/default/2-most-commit-language.svg"/>
-<img height="150" alt="GitHub stats" src="profile-summary-card-output/default/3-stats.svg"/>
-
-<img height="120" alt="GitHub streak" src="https://streak-stats.demolab.com/?user=TasbihMohammed&background=FFF0F5&border=F8C8DC&ring=E88DB0&fire=E88DB0&currStreakNum=8E4162&currStreakLabel=C2547F&sideNums=8E4162&sideLabels=C2547F&dates=B07A92&border_radius=20"/>
+<img height="150" alt="Languages" src="cards/languages.svg"/>
+<img height="150" alt="Contributions" src="cards/contributions.svg"/>
+<img height="150" alt="Overview" src="cards/overview.svg"/>
 
 </div>
