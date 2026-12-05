@@ -109,22 +109,17 @@ def main():
             name = "Jupyter" if r["language"] == "Jupyter Notebook" else r["language"]
             counts[name] = counts.get(name, 0) + 1
     langs = sorted(counts.items(), key=lambda x: -x[1])
-    stars = sum(r["stargazers_count"] for r in repos)
-    try:
-        followers = call(f"https://api.github.com/users/{USER}")["followers"]
-    except Exception as e:
-        print("followers skipped:", e)
-        followers = 0
     open(f"{OUT}/languages.svg", "w").write(donut(langs))
-    open(f"{OUT}/overview.svg", "w").write(rings("Overview", [("Repos", len(repos)), ("Stars", stars), ("Followers", followers)]))
     try:
         total, commits, cur, longest = get_contrib()
-        items = [("Contributions", total), ("Day streak", cur), ("Best streak", longest)]
     except Exception as e:
         print("GraphQL skipped:", e)
-        items = [("Contributions", "-"), ("Day streak", "-"), ("Best streak", "-")]
-    open(f"{OUT}/contributions.svg", "w").write(rings("Contributions", [(l, v if v != "-" else 0) for l, v in items]) if items[0][1] != "-" else rings("Contributions", [("Contributions", 0), ("Day streak", 0), ("Best streak", 0)]))
-    print("done", langs, stars, followers)
+        total, longest = 0, 0
+    open(f"{OUT}/contributions.svg", "w").write(
+        rings("Contributions", [("Contributions", total), ("Best streak", longest), ("Repos", len(repos))]))
+    if os.path.exists(f"{OUT}/overview.svg"):
+        os.remove(f"{OUT}/overview.svg")
+    print("done", langs, total, longest, len(repos))
 
 
 main()

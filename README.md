@@ -23,6 +23,5 @@
 
 <img height="150" alt="Languages" src="cards/languages.svg"/>
 <img height="150" alt="Contributions" src="cards/contributions.svg"/>
-<img height="150" alt="Overview" src="cards/overview.svg"/>
 
 </div>
